@@ -29,4 +29,14 @@ class PrefsManager {
     }
     return mostRecentSuras.reversed.toList();
   }
+
+  static Future<void> saveFirstOpen() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(CacheConstant.firstOpenedKey, false);
+  }
+
+  static Future<bool> isFirstOpened() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return  prefs.getBool(CacheConstant.firstOpenedKey) ?? true;
+  }
 }

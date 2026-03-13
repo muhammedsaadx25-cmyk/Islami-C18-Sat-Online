@@ -1,5 +1,6 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:quran_app/core/prefs_manager/prefs_manager.dart';
 import 'package:quran_app/core/routes_manager.dart';
 import 'package:quran_app/features/onBoarding/onBoardingModel.dart';
 import 'package:quran_app/generated/assets.dart';
@@ -80,8 +81,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     _controller.previousPage(duration: Duration(milliseconds: 500), curve: Curves.easeIn);
                   }
                 },
-                onNext: (){
+                onNext: ()async {
                   if(currentPage ==  OnBoardingModel.screens.length -1){
+                    await PrefsManager.saveFirstOpen();
                     Navigator.pushNamed(context, RoutesManager.homeScreen);
                   }else{
                     _controller.nextPage(duration: Duration(milliseconds: 500), curve: Curves.easeIn);
