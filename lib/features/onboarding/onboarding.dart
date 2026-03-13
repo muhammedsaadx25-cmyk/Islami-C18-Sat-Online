@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quran_app/core/assets_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:quran_app/core/colors_manager.dart';
 
@@ -179,9 +180,12 @@ class _OnboardingState extends State<Onboarding> {
             ),
 
             TextButton(
-              onPressed: () {
-                if (currentPage == 4) {
-                  Navigator.pushReplacementNamed(context, "homeScreen");
+              onPressed: () async {
+                if (currentPage == 4){
+                  final prefs = await SharedPreferences.getInstance();
+
+                  await prefs.setBool("seenOnboarding", true);
+                  Navigator.pushReplacementNamed(context, "/homeScreen");
                 } else {
                   controller.nextPage(
                     duration: Duration(milliseconds: 400),
