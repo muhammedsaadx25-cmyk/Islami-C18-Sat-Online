@@ -9,6 +9,14 @@ abstract class ImageAssets{
   static const String hadithCardBgImage = "${base}hadith_card_bg_image.png";
   static const String hadithTabBgImage = "${base}hadith_tab_bg_image.png";
   static const String quranTabBgImage = "${base}quran_tab_bg_image.png";
+  static const String sebhaTabBgImage = "${base}Sebha Tab Background.png";
+  static const String sebhaImage = "${base}SebhaBody 1.png";
+  static const String sebhaHeadImage = "${base}Head of sebha.png";
+  static const String firstIntro = "${base}First Intro.png";
+  static const String secondIntro = "${base}Second Intro.png";
+  static const String thirdIntro = "${base}Third Intro.png";
+  static const String fourthIntro = "${base}Fourth Intro.png";
+  static const String fifthIntro = "${base}Fifth Intro.png";
 
 }
 abstract class IconAssets{
