@@ -39,7 +39,7 @@ class _SebhaTabState extends State<SebhaTab> {
               ),
               Column(
                 children: [
-                  Image.asset(Assets.imagesSebhaTipImage, height: 70,),
+                  Image.asset(Assets.imagesSebhaTipImage, height: 70),
                   GestureDetector(
                     onTap: () {
                       setState(() {
@@ -57,7 +57,7 @@ class _SebhaTabState extends State<SebhaTab> {
                       children: [
                         Transform.rotate(
                           angle: sebhaImageAngle,
-                          child: Image.asset(Assets.imagesSebhaImage, height: 300, fit: BoxFit.cover,),
+                          child: Image.asset(Assets.imagesSebhaImage, height: 350, fit: BoxFit.cover,),
                         ),
                         Column(
                           children: [
